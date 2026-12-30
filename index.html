@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taaron Wali Shayari</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at 80% 15%,#2b3a67,#050816 60%);color:white;text-align:center;min-height:100vh;padding:20px;box-sizing:border-box;overflow-x:hidden}
+.moon{font-size:70px;text-align:right}
+h1{font-size:36px;color:#ffd700}
+button{background:#ffd700;color:#111;padding:14px 28px;border:none;border-radius:30px;font-size:19px;font-weight:bold}
+.hide{display:none}
+.balloon{position:fixed;bottom:-80px;font-size:45px;animation:up 7s linear infinite;z-index:5}
+@keyframes up{to{transform:translateY(-115vh)}}
+.line{font-size:22px;color:#ffb6d9;line-height:1.8;font-style:italic}
+.star{font-size:110px;cursor:pointer}
+.card{background:#fff8e7;color:#333;border-radius:20px;padding:30px 22px;line-height:2;font-size:21px;border:4px solid #ffd700;min-height:180px}
+.card b{color:#d63384}
+</style>
+</head>
+<body>
+
+<div class="balloon" style="left:5%">🎈</div>
+<div class="balloon" style="left:45%;animation-delay:2s">🎈</div>
+<div class="balloon" style="left:85%;animation-delay:1s">🎈</div>
+
+<div class="moon">🌙</div>
+<p>✨ ⭐ ✨ ⭐ ✨ ⭐ ✨</p>
+
+<div id="s1">
+<h1>Taaron Wali<br>Shayari</h1>
+<p class="line">Saroj Sir, ye taare<br>aapke liye kuch kehna chahte hain... 💖</p>
+<p style="font-size:24px;line-height:1.7">Dear <b style="color:#ffd700">Saroj Sir</b><br>My Guru 🙏</p>
+<button onclick="start()">Tap to Start ✨</button>
+</div>
+
+<div id="s2" class="hide">
+<p class="line">Taare pe tap karo Sir,<br>har baar ek nayi shayari aayegi ⭐</p>
+<div class="star" onclick="next()">⭐</div>
+<div class="card" id="box">Tap karo taare pe 👆<br>Shayari yahan aayegi 🌸</div>
+<p id="count" style="color:#ffd700;font-size:19px"></p>
+<br>
+<button onclick="last()">💌 Last me letter dekho</button>
+</div>
+
+<div id="s3" class="hide">
+<div class="card" style="text-align:left;font-size:18px">
+<h2 style="color:#d63384;text-align:center">💖 Thank You Sir 💖</h2>
+<p style="text-align:center;font-size:30px">🎈 🌸 🎈 🌸 🎈</p>
+<p><b>Dear Saroj Sir, My Guru,</b></p>
+<p>Ye chhoti si website maine <b>Khushi</b> ne sirf aapke liye banayi hai, taaki aap jab bhi udaas ho, ek shayari padh ke muskura do.</p>
+<p>Sir, aapki seekh aur aapka aashirwad hamesha mere saath hai. Aap hamesha khush raho, yahi meri dua hai.</p>
+<p style="text-align:center;color:#d63384">💖 With Lots of Love and Respect 💖</p>
+<p style="text-align:center;font-size:42px;color:#ff8c00;font-weight:bold;margin:5px">Khushi</p>
+</div>
+</div>
+
+<script>
+let shayari=[
+"Chandni raat me taare muskurayein,<br>Khushiyan aapke darwaze pe aayein,<br>Sir aapki zindagi me kabhi andhera na ho,<br>Har subah nayi roshni laaye ✨",
+"Phoolon ki tarah mehakti rahe zindagi aapki,<br>Taaron ki tarah chamakti rahe kismat aapki,<br>Yahi dua hai dil se meri Sir,<br>Khushiyon se bhari rahe har ghadi aapki 💖",
+"Guru ka aashirwad ho saath aapke,<br>Khushiyan aayein har baat me aapke,<br>Muskaan kabhi na jaye honthon se,<br>Yahi dua hai har raat me aapke 🌸",
+"Udaas ho to chaand ko dekh lena Sir,<br>Wo bhi aapki tarah sabko roshni deta hai,<br>Aapne kitno ki zindagi roshan ki hai,<br>Bhagwan aapko uska phal zaroor deta hai 🌙",
+"Har mushkil aasan ho jaye aapke liye,<br>Har sapna sach ho jaye aapke liye,<br>Sir aap bas muskurate raho hamesha,<br>Khushi ki har dua hai aapke liye 🙏"
+];
+let i=0;
+function music(){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let notes=[784,880,1046];
+notes.forEach((n,j)=>{
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=n;o.type='sine';g.gain.value=0.12;
+o.connect(g);g.connect(ctx.destination);
+o.start(ctx.currentTime+j*0.25);o.stop(ctx.currentTime+j*0.25+0.2);
+});
+}
+function start(){
+music();
+document.getElementById('s1').className='hide';
+document.getElementById('s2').className='';
+}
+function next(){
+music();
+document.getElementById('box').innerHTML=shayari[i];
+document.getElementById('count').innerText=(i+1)+" / "+shayari.length+" shayari";
+i++;if(i>=shayari.length)i=0;
+}
+function last(){
+music();
+document.getElementById('s2').className='hide';
+document.getElementById('s3').className='';
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
